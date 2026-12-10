@@ -24,6 +24,16 @@ your local machine.
   by default. The script exits with a nonzero code if any job fails or has a
   return code other than `CC 0000`.
 
+## Code layout
+
+- [`automate_job.py`](./automate_job.py) defines the command-line interface,
+  coordinates concurrent job execution, and writes the per-job and pipeline
+  reports.
+- [`target_validation.py`](./target_validation.py) validates z/OS dataset names
+  and resolves each argument to a local JCL file or dataset.
+- [`zowe_client.py`](./zowe_client.py) runs Zowe CLI commands and extracts job
+  IDs, statuses, and return codes from their responses.
+
 ## Requirements
 
 - Python 3
